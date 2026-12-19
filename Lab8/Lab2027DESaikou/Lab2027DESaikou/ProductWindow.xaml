@@ -1,0 +1,89 @@
+﻿<Window x:Class="Lab2027DESaikou.ProductWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Lab2027DESaikou"
+        mc:Ignorable="d"
+        Title="О товаре" Height="600" Width="450" FontFamily="Calibri">
+
+    <Window.Resources>
+        <local:ImageSourceConverter x:Key="imgConverter"/>
+        
+        <ControlTemplate x:Key="ValidationErrorTemplate">
+            <StackPanel>
+                <!-- The original TextBox or ComboBox -->
+                <AdornedElementPlaceholder x:Name="placeholder"/>
+
+                <!-- Error message right underneath -->
+                <TextBlock Text="{Binding [0].ErrorContent}" 
+                       Foreground="Red" 
+                       FontSize="11" 
+                       Margin="5"/>
+            </StackPanel>
+        </ControlTemplate>
+
+        <!-- Automatically apply this template to all TextBoxes and ComboBoxes -->
+        <Style TargetType="TextBox">
+            <Setter Property="Validation.ErrorTemplate" Value="{StaticResource ValidationErrorTemplate}"/>
+            <!-- Space for the error text -->
+            <Style.Triggers>
+                <Trigger Property="Validation.HasError" Value="True">
+                    <Setter Property="Margin" Value="0,0,0,16"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+    </Window.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <DockPanel Margin="10,2">
+            <Image x:Name="ProductImage" Source="{Binding Image, Converter={StaticResource imgConverter}}" Stretch="Uniform" MaxWidth="300px" Height="200px" DockPanel.Dock="Top"/>
+            <TextBlock Text="{Binding ProductName,StringFormat='{}Наименование: {0}'}" DockPanel.Dock="Top" Margin="5" TextTrimming="CharacterEllipsis" />
+            <TextBlock Text="{Binding FkManufacturer.ManufacturerName, StringFormat='{}Производитель: {0}'}" DockPanel.Dock="Top" Margin="5" TextTrimming="CharacterEllipsis"/>
+            <TextBlock Text="{Binding FkCategory.CategoryName, StringFormat='{}Категория: {0}'}" DockPanel.Dock="Top" Margin="5" TextTrimming="CharacterEllipsis"/>
+            <TextBlock Text="{Binding FinalPrice, StringFormat='{}Цена: {0}'}" DockPanel.Dock="Top" Margin="5" TextTrimming="CharacterEllipsis"/>
+            <TextBlock Text="{Binding Materials, StringFormat='{}Состав: {0}'}" DockPanel.Dock="Top" Margin="5" TextWrapping="WrapWithOverflow"/>
+            <TextBlock Text="{Binding Description, StringFormat='{}Описание: {0}'}" DockPanel.Dock="Top" Margin="5" TextWrapping="WrapWithOverflow"/>
+
+            <DockPanel DockPanel.Dock="Top" Margin="5">
+                <TextBlock Text="Размеры: "/>
+                <TextBlock  x:Name="sizesBox" Text="не удалось получить" DockPanel.Dock="Top"/>
+            </DockPanel>
+
+            <DockPanel DockPanel.Dock="Bottom">
+                <Button x:Name="cancelButton" Content="Отмена" Click="cancelButton_Click" Padding="10,2" Margin="5"  DockPanel.Dock ="Right"/>
+                <Button x:Name="submitButton" Content="Добавить в заказ" Click="submitButton_Click" Padding="10,2" Margin="5"  DockPanel.Dock ="Right"/>
+                <Label/>
+            </DockPanel>
+
+
+
+            <DockPanel DockPanel.Dock="Bottom" Margin="5" x:Name="orderQuantityDock">
+                <TextBlock Text="Количество: "/>
+                <TextBlock Text=" шт. " DockPanel.Dock="Right"/>
+                <TextBox x:Name="quantityBox" DockPanel.Dock ="Top"/>
+                
+            </DockPanel>
+
+
+            <DockPanel DockPanel.Dock="Bottom" Margin="5" x:Name="orderComboDock">
+                <TextBlock Text="Размер для заказа: "/>
+                <ComboBox x:Name="orderSizesBox">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock>
+                                <Run Text="{Binding FkSize.Size1}" />
+                                <Run Text="{Binding Quantity, TargetNullValue=0}" />
+                                <Run Text="шт." />
+                            </TextBlock>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
+            </DockPanel>
+
+
+            <Label DockPanel.Dock="Top"/>
+        </DockPanel>
+    </ScrollViewer>
+</Window>

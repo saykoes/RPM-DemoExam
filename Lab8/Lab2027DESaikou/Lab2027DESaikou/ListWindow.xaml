@@ -1,0 +1,59 @@
+﻿<Window x:Class="Lab2027DESaikou.ListWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Lab2027DESaikou"
+        mc:Ignorable="d"
+        Title="Гость" Height="450" Width="800" FontFamily="Calibri" Icon="/Resources/IconLogo.ico" WindowStartupLocation="CenterScreen"
+        MinWidth="450" MinHeight="300">
+    <DockPanel>
+        <DockPanel DockPanel.Dock="Top">
+
+            <Image Source="/Resources/Logo.png" Height="50"/>
+
+            <DockPanel DockPanel.Dock="Top">
+                <TextBlock x:Name="userName" Text="Гость" Margin="10,5" DockPanel.Dock="Left"/>
+                <ComboBox x:Name="userComboBox" DockPanel.Dock="Left" VerticalContentAlignment="Center" Visibility="Collapsed" Padding="10,2"
+                          DisplayMemberPath="FullName" SelectedValuePath="PkId" SelectedValue="{Binding PkUserId, UpdateSourceTrigger=PropertyChanged}"
+                          />
+                <Button x:Name="orderListButton" Click="orderListButton_Click" Visibility="Collapsed" Content="Список заказов" DockPanel.Dock="Left"  Padding="10,2" />
+
+                <Button x:Name="signOutButton" Click="signOutButton_Click" Content="Выйти" DockPanel.Dock="Right"  Padding="10,2"/>
+                <Label/>
+            </DockPanel>
+
+            <DockPanel DockPanel.Dock="Top" Visibility="Collapsed" x:Name="searchFilterDock">
+                <TextBlock Text="Поиск" Margin="10,5" DockPanel.Dock="Left"/>
+
+                <ComboBox x:Name="categoryBox" DockPanel.Dock="Right" VerticalContentAlignment="Center" SelectionChanged="categoryBox_SelectionChanged"
+                          DisplayMemberPath="CategoryName" SelectedValuePath="PkId" SelectedValue="{Binding FkCategoryId, UpdateSourceTrigger=PropertyChanged}"
+                          />
+                <TextBlock Text="Категория" Margin="10,5" DockPanel.Dock="Right" />
+
+                <ComboBox x:Name="priceBox" DockPanel.Dock="Right" VerticalContentAlignment="Center" SelectionChanged="priceBox_SelectionChanged">
+                    <ComboBoxItem Content="Без сортировки" IsSelected="True"/>
+                    <ComboBoxItem Content="Цена (сначала недорогие)"/>
+                    <ComboBoxItem Content="Цена (сначала дорогие)"/>
+                </ComboBox>
+                <TextBlock Text="Сортировать" Margin="10,5" DockPanel.Dock="Right"/>
+
+                <TextBox x:Name="searchBox" DockPanel.Dock="Left" TextChanged="searchBox_TextChanged" VerticalContentAlignment="Center"/>
+
+            </DockPanel>
+        </DockPanel>
+        
+       
+        <ScrollViewer>
+            <ItemsControl x:Name="itemsControl" HorizontalContentAlignment="Stretch">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Button x:Name="productButton" Background="Transparent" BorderBrush="Transparent" Padding="0" HorizontalContentAlignment="Stretch" Click="productButton_Click">
+                            <local:ItemCardControl/>
+                        </Button>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

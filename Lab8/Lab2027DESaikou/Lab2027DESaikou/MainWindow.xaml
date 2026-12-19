@@ -1,0 +1,16 @@
+﻿<Window x:Class="Lab2027DESaikou.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Lab2027DESaikou"
+        mc:Ignorable="d"
+        Title="Войдите в систему" Height="450" Width="450" FontFamily="Calibri" Icon="/Resources/IconLogo.ico" WindowStartupLocation="CenterScreen">
+    <DockPanel VerticalAlignment="Center" Width="400">
+        <TextBlock Text="Логин" DockPanel.Dock="Top" Margin="5"/>
+        <TextBox x:Name="loginBox" DockPanel.Dock="Top" Margin="5"/>
+        <Button x:Name="authButton" Content="Войти"  DockPanel.Dock="Top" Margin="5" Background="#70B2AF" Click="authButton_Click" IsDefault="True"/>
+        <Button x:Name="guestButton" Content="Войти как гость"  DockPanel.Dock="Top" Margin="5" Background="#D2F6E7" Click="guestButton_Click"/>
+        <Label/>
+    </DockPanel>
+</Window>
